@@ -16,8 +16,8 @@ from fontTools.ttLib import TTFont
 HERE = Path(__file__).parent
 FONT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[2] / "website" / "fonts"
 
-# Palette from the website (:root, dark theme)
-INK, IVORY, STONE, ASH, BRASS = "#0b0a09", "#efe9df", "#9a9184", "#6a645b", "#c2a06b"
+# GitHub dark mode background, white text
+BG, WHITE, BORDER = "#0d1117", "#ffffff", "#30363d"
 
 TEXT = {
     "nav_brand": "Y. Ammar",
@@ -76,35 +76,26 @@ def main() -> None:
       .sans{{font-family:'HG','Hanken Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:300}}
       .k{{font-family:'HG','Hanken Grotesk','Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:11px;letter-spacing:.32em}}
     </style>
-    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.55">
-      <stop offset="0" stop-color="#2a241c" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="{INK}" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/>
-    </filter>
     <clipPath id="r"><rect width="1200" height="420" rx="14"/></clipPath>
   </defs>
   <g clip-path="url(#r)">
-    <rect width="1200" height="420" fill="{INK}"/>
-    <rect width="1200" height="420" fill="url(#glow)"/>
-    <rect width="1200" height="420" filter="url(#grain)"/>
+    <rect width="1200" height="420" fill="{BG}"/>
 
-    <text x="56" y="56" class="serif" font-size="22" fill="{IVORY}">Y. <tspan class="it">Ammar</tspan></text>
-    <text x="1144" y="54" class="k" fill="{IVORY}" text-anchor="end">{t["nav_right"]}</text>
+    <text x="56" y="56" class="serif" font-size="22" fill="{WHITE}">Y. <tspan class="it">Ammar</tspan></text>
+    <text x="1144" y="54" class="k" fill="{WHITE}" text-anchor="end">{t["nav_right"]}</text>
 
-    <text x="52" y="196" class="serif" font-size="150" letter-spacing="-5" fill="{IVORY}">{t["first"]}</text>
-    <text x="218" y="300" class="serif it" font-size="150" letter-spacing="-5" fill="{IVORY}">{t["last"]}</text>
+    <text x="52" y="196" class="serif" font-size="150" letter-spacing="-5" fill="{WHITE}">{t["first"]}</text>
+    <text x="218" y="300" class="serif it" font-size="150" letter-spacing="-5" fill="{WHITE}">{t["last"]}</text>
 
-    <line x1="56" y1="334" x2="1144" y2="334" stroke="{IVORY}" stroke-opacity="0.12"/>
+    <line x1="56" y1="334" x2="1144" y2="334" stroke="{WHITE}" stroke-opacity="0.25"/>
 
-    <text x="56" y="366" class="sans" font-size="14" fill="{STONE}">{t["tagline_1"]}</text>
-    <text x="56" y="388" class="sans" font-size="14" fill="{STONE}">{t["tagline_2"]}</text>
-    <line x1="600" y1="352" x2="600" y2="384" stroke="{IVORY}" stroke-opacity="0.5"/>
-    <text x="1144" y="366" class="k" fill="{STONE}" text-anchor="end">{t["meta_1"]}</text>
-    <text x="1144" y="390" class="k" fill="{STONE}" text-anchor="end">{t["meta_2"]}</text>
+    <text x="56" y="366" class="sans" font-size="14" fill="{WHITE}">{t["tagline_1"]}</text>
+    <text x="56" y="388" class="sans" font-size="14" fill="{WHITE}">{t["tagline_2"]}</text>
+    <line x1="600" y1="352" x2="600" y2="384" stroke="{WHITE}" stroke-opacity="0.5"/>
+    <text x="1144" y="366" class="k" fill="{WHITE}" text-anchor="end">{t["meta_1"]}</text>
+    <text x="1144" y="390" class="k" fill="{WHITE}" text-anchor="end">{t["meta_2"]}</text>
   </g>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="14" fill="none" stroke="{BORDER}"/>
 </svg>
 """
     out = HERE / "banner.svg"
