@@ -8,10 +8,10 @@
 
 I build pipelines that test things automatically, keep test infrastructure running, and automate whatever I have to do twice.
 
-[![Website](https://img.shields.io/badge/-youssefammar.dev-0b0a09?style=for-the-badge&logo=googlechrome&logoColor=c2a06b)](https://youssefammar.dev)
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0b0a09?style=for-the-badge&logo=linkedin&logoColor=c2a06b)](https://www.linkedin.com/in/youssefammardev)
+[![Website](https://img.shields.io/badge/-youssefammar.dev-0d1117?style=for-the-badge&logo=googlechrome&logoColor=white)](https://youssefammar.dev)
+[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/youssefammardev)
 
-**Jump to:** [🧭 At a glance](#-at-a-glance) · [🛠️ Toolbox](#%EF%B8%8F-toolbox) · [🚧 Building now](#-building-now) · [📦 Projects](#-projects)
+**Jump to:** [🧭 At a glance](#-at-a-glance) · [🛠️ Toolbox](#%EF%B8%8F-toolbox) · [⭐ Ocnyx](#-featured-ocnyx) · [🚧 Building now](#-building-now) · [📦 Projects](#-projects)
 
 </div>
 
@@ -56,6 +56,47 @@ I build pipelines that test things automatically, keep test infrastructure runni
 **Automation & test systems**
 
 HiL / SiL · ECU-TEST · test.guide · CODESYS · TwinCAT · Vector tools · REST APIs
+
+## ⭐ Featured: Ocnyx
+
+**A predictive maintenance platform I built on my own, from architecture to operations.** Machines send sensor readings over REST, MQTT or CSV; Ocnyx learns each machine's normal pattern, flags drift early and turns anomalies into concrete maintenance suggestions.
+
+[![Website](https://img.shields.io/badge/-ocnyx.com-0d1117?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ocnyx.com)
+[![App](https://img.shields.io/badge/-app.ocnyx.com-0d1117?style=for-the-badge&logo=rocket&logoColor=white)](https://app.ocnyx.com)
+[![Repo](https://img.shields.io/badge/-ocnyx--platform-0d1117?style=for-the-badge&logo=github&logoColor=white)](https://github.com/youssefammardev/Ocnyx-platform)
+
+```mermaid
+flowchart LR
+    m["Machines &<br/>sensors"] -- "MQTT / REST / CSV" --> api["API<br/>FastAPI"]
+    api --> w["Workers<br/>anomaly detection"]
+    api <--> r["Redis"]
+    w <--> r
+    api --> db[("PostgreSQL")]
+    w --> db
+    ui["Dashboard<br/>React"] --> api
+    api -.-> obs["Prometheus<br/>Sentry"]
+```
+
+**The DevOps side, which is the part I care about most:**
+
+- **Three separate environments** (marketing, staging, beta), each with its own database, DNS and deployment
+- **CI on every pull request:** automated tests, security checks, Playwright end-to-end tests and ML checks
+- **Soak tests on AWS EC2** with an MQTT/REST simulator to check anomaly detection, stability and recovery
+- **Monitoring** with Prometheus and Sentry
+- **[ocnyx-platform](https://github.com/youssefammardev/Ocnyx-platform)** (public): moved the app from a single PaaS process to a Docker Compose stack, split API and workers so the API scales horizontally, multi-stage non-root images (about 28 % smaller), nginx load balancing and graceful shutdown
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![MQTT](https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS_EC2-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+
+<sub>Side project since 11/2025. The application source is private; the container stack is public. The beta is live at app.ocnyx.com.</sub>
 
 ## 🚧 Building now
 
